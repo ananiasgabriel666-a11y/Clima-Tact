@@ -1,0 +1,252 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --fundo-1: #1b1035;
+  --fundo-2: #5b3fa8;
+  --card: rgba(255, 255, 255, 0.10);
+  --borda: rgba(255, 255, 255, 0.18);
+  --texto: #ffffff;
+  --texto-suave: rgba(255, 255, 255, 0.7);
+  --destaque: #a78bfa;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+  background-attachment: fixed;
+  padding: 24px 16px 40px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Impede que qualquer filho "estique" a coluna (vale para todas as telas) */
+.app > *, .coluna-direita, .bloco { min-width: 0; }
+
+/* Topo e busca */
+.topo { text-align: center; }
+.topo h1 { font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; }
+
+.busca {
+  display: flex;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 6px;
+  backdrop-filter: blur(8px);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--texto);
+  font-size: 1rem;
+  padding: 10px 12px;
+}
+.busca input::placeholder { color: var(--texto-suave); }
+.busca input:focus { outline: none; }
+
+.busca button {
+  border: none;
+  border-radius: 10px;
+  background: var(--destaque);
+  color: #1b1035;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.busca button:hover:not(:disabled) { filter: brightness(1.1); }
+.busca button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+#mensagem { min-height: 24px; margin-top: 10px; color: var(--texto-suave); }
+
+/* Clima atual */
+.hero { text-align: center; padding: 8px 0 4px; }
+.hero h2 { font-size: 1.6rem; font-weight: 500; }
+.temp { font-size: 5rem; font-weight: 300; line-height: 1.1; margin: 4px 0; }
+.descricao { font-size: 1.1rem; color: var(--texto-suave); }
+.max-min { color: var(--texto-suave); margin-bottom: 16px; }
+
+.detalhes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.detalhes li {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 12px 8px;
+  backdrop-filter: blur(8px);
+  display: grid;
+  gap: 4px;
+}
+
+.detalhes small { color: var(--texto-suave); font-size: 0.75rem; }
+.detalhes span { font-weight: 600; }
+
+/* Blocos: títulos, previsão por hora e previsão dos dias */
+.coluna-direita { display: grid; gap: 16px; }
+
+.bloco-titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.bloco:has(.previsao:empty) { display: none; }
+.bloco:has(.por-hora:empty) { display: none; }
+
+/* Previsão por hora (rola só dentro da faixa) */
+.por-hora {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x proximity;
+}
+
+.hora {
+  flex: 0 0 auto;
+  min-width: 64px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 32px;
+  padding: 14px 8px;
+  scroll-snap-align: start;
+}
+.hora:first-child { background: var(--destaque); color: #1b1035; }
+
+.hora-h { font-size: 0.8rem; font-weight: 600; }
+.hora-icone { font-size: 1.5rem; }
+.hora-chuva { font-size: 0.75rem; opacity: 0.8; }
+.hora-temp { font-weight: 600; }
+
+/* Previsão dos próximos dias */
+.previsao { display: grid; gap: 8px; }
+
+.dia {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1fr 0.8fr;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+}
+
+.dia-data { text-transform: capitalize; font-weight: 600; }
+.dia-temp { text-align: center; }
+.dia-chuva { text-align: right; color: var(--texto-suave); }
+
+.oculto { display: none; }
+
+/* Celular pequeno */
+@media (max-width: 480px) {
+  .temp { font-size: 4rem; }
+  .dia { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+  .dia-temp, .dia-chuva { text-align: left; }
+}
+
+/* Telas grandes: duas colunas só quando há previsão na tela */
+@media (min-width: 900px) {
+  .app:has(.previsao:not(:empty)) {
+    max-width: 960px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .app:has(.previsao:not(:empty)) .topo {
+    grid-column: 1 / -1;
+  }
+  .app:has(.previsao:not(:empty)) .hero {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .app:has(.previsao:not(:empty)) .coluna-direita {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.bloco:has(.cards:empty) { display: none; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mini {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 14px;
+    backdrop-filter: blur(8px);
+    display: grid;
+    gap: 6px;
+    align-content: start;
+}
+
+.mini-titulo { font-size: 0.8rem; color: var(--texto-suave); }
+.mini-valor { font-size: 1.5rem; font-weight: 600; }
+.mini-sub { font-size: 0.85rem; color: var(--texto-suave); }
+
+.barra {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.barra-preenchida {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--destaque);
+}
+
+.mini-largo { grid-column: 1 / -1; }
+
+.barra-ar {
+    background: linear-gradient(90deg, #4ade80, #facc15, #fb923c, #f87171, #a855f7);
+    position: relative;
+    overflow: visible;
+}
+
+.barra-ar .marcador {
+    position: absolute;
+    top: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #1b1035;
+    transform: translateX(-50%);
+}
+
+body[data-tema="limpo"]      { --fundo-1: #1e3a8a; --fundo-2: #38bdf8; --destaque: #fde68a; }  
+body[data-tema="nublado"]    { --fundo-1: #2b2f4a; --fundo-2: #6b7394; --destaque: #c7d2fe; }
+body[data-tema="chuva"]      { --fundo-1: #1e293b; --fundo-2: #475569; --destaque: #7dd3fc; }
+body[data-tema="tempestade"] { --fundo-1: #0f0a24; --fundo-2: #3b2a6b; --destaque: #c084fc; }

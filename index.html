@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima-Tact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="topo">
+            <h1>Previsão do Tempo</h1>
+    
+            <div class="busca">
+                <input type="text" id="cidade" placeholder="Buscar cidade...">
+                <button id="btn-buscar">Buscar</button>
+            </div>
+
+            <p id="mensagem"></p>
+        </header>
+
+        <section id="clima-atual" class="hero oculto">
+            <h2 id="nome-cidade"></h2>
+            <p id="temperatura" class="temp"></p>
+            <p id="descricao-atual" class="descricao"></p>
+            <p id="max-min" class="max-min"></p>
+
+            <ul class="detalhes">
+                <li>Sensação<span id="sensacao"></span></li>
+                <li>Umidade<span id="umidade"></span></li>
+                <li>Vento<span id="vento"></span></li>
+            </ul>
+        </section>
+
+        <div class="coluna-direita">
+        <section class="bloco">
+            <h3 class="bloco-titulo">Próximas 24 horas</h3>
+            <div id="por-hora" class="por-hora"></div>
+        </section>
+
+        <section class="bloco">
+            <h3 class="bloco-titulo">Detalhes de hoje</h3>
+            <div id="cards-detalhes" class="cards"></div>
+        </section>
+
+        <section class="bloco">
+            <h3 class="bloco-titulo">Próximos dias</h3>
+            <div id="previsao" class="previsao"></div>
+        </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
